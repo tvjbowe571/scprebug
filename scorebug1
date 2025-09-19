@@ -1,0 +1,31 @@
+# create directory and file
+mkdir -p ~/Desktop/scorebug && cd ~/Desktop/scorebug
+
+# create index.html with the content above (here-doc); paste the HTML between EOF markers
+cat > index.html <<'EOF'
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ScoreStream Score Bug</title>
+  <style>
+    html, body { margin:0; padding:0; height:100%; background:transparent; overflow:hidden; }
+    .scorestream-widget-container { position:absolute; top:10px; right:10px; z-index:9999; }
+    .scorestream-widget-container, .scorestream-widget-container * { background: transparent !important; }
+  </style>
+</head>
+<body>
+  <div class="scorestream-widget-container" data-ss_widget_type="horzScoreboard" data-user-widget-id="66507"></div>
+  <script async type="text/javascript" src="https://scorestream.com/apiJsCdn/widgets/embed.js"></script>
+</body>
+</html>
+EOF
+
+# initialize git and push to a repo you created on GitHub (create the repo via the website first)
+git init
+git add index.html
+git commit -m "Add scorebug page"
+git branch -M main
+git remote add origin https://github.com/<YOUR_GITHUB_USERNAME>/<REPO>.git
+git push -u origin main
